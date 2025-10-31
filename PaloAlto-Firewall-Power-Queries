@@ -1,0 +1,62 @@
+### Go to Event Search > Power Query > enter the query > Save > Save to Dashboard.
+
+#### These are Palo Alto-specific, and you will have to change the dataSource.name = of your Firewall data is called something else.
+
+###You can go into the panels and edit how many slices you want in the pie/doughnut charts.
+
+
+#Top Destination Ports:Top 20 (TABLE)
+
+dataSource.name = "Palo Alto Networks Firewall" dataSource.category = 'security'
+
+| group total = count() by dst_endpoint.port
+
+| sort -total
+
+| limit 20
+
+
+#Top Source IP Addresses by Event Volume: TOP 15 (PIE/doughnut)
+
+dataSource.name = "Palo Alto Networks Firewall" dataSource.category = 'security'
+
+| group total = count() by src_endpoint.ip
+
+| sort -total
+
+
+
+#Top Destination IP Addresses Contacted (table or pie)
+
+dataSource.name = "Palo Alto Networks Firewall" dataSource.category = 'security'
+
+| group total = count() by dst_endpoint.ip
+
+| sort -total
+
+
+#Source-Destination IP Communication Matrix - (Table)
+
+dataSource.name = "Palo Alto Networks Firewall" dataSource.category = 'security'
+
+| group total = count() by src_endpoint.ip, dst_endpoint.ip
+
+| sort -total
+
+
+#Traffic by Destination Region (pie)
+
+dataSource.name = "Palo Alto Networks Firewall" dataSource.category = 'security'
+
+| group total = count() by dst_endpoint.location.region
+
+| sort -total
+
+
+#Top Application Names (if available) (table or bar)
+
+dataSource.name = "Palo Alto Networks Firewall" dataSource.category = 'security'
+
+| group total = count() by app_name
+
+| sort -total
